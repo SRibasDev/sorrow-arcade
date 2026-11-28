@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore a história, a arte e a jogabilidade de Sorrow em um menu interativo de fliperama."
+    />
+    <meta name="theme-color" content="#11130f" />
+    <title>Sorrow — Arcade</title>
+    <link rel="stylesheet" href="./assets/css/arcade.css" />
+    <script type="module" src="./assets/js/arcade.js"></script>
+  </head>
+  <body>
+    <main class="arcade-stage">
+      <div class="arcade-shell">
+        <header class="marquee">
+          <h1>Sorrow</h1>
+          <span class="mark">EST. 1987</span>
+        </header>
+        <div class="bezel">
+          <section class="screen" id="screen" aria-label="Tela do fliperama">
+            <div class="screen-content">
+              <header class="topline">
+                <span>SISTEMA // SORROW</span><span>V.01</span>
+              </header>
+              <section class="view" id="main-menu" aria-labelledby="menu-title">
+                <p class="eyebrow">INSIRA SUA CORAGEM</p>
+                <h2 class="screen-title" id="menu-title" tabindex="-1">
+                  Flesh tech
+                </h2>
+                <nav class="menu-list" aria-label="Opções do jogo">
+                  <button
+                    class="menu-option selected"
+                    type="button"
+                    data-page="trailer"
+                  >
+                    INICIAR JOGO
+                  </button>
+                  <button class="menu-option" type="button" data-page="story">
+                    CONTINUAR
+                  </button>
+                  <button class="menu-option" type="button" data-page="options">
+                    OPÇÕES
+                  </button>
+                  <button class="menu-option" type="button" data-page="exit">
+                    SAIR
+                  </button>
+                </nav>
+              </section>
+              <section
+                class="view"
+                id="content-view"
+                aria-labelledby="page-title"
+                hidden
+              >
+                <p class="eyebrow" id="page-eyebrow" hidden></p>
+                <h2 class="screen-title" id="page-title" tabindex="-1"></h2>
+                <div class="page-body" id="page-body"></div>
+                <div class="story-actions" id="page-actions"></div>
+              </section>
+              <p class="footline" id="status" role="status"></p>
+              <noscript
+                >Ative o JavaScript para usar os controles do
+                fliperama.</noscript
+              >
+            </div>
+          </section>
+        </div>
+        <section
+          class="physical-panel"
+          aria-label="Controles físicos para duas pessoas"
+        >
+          <div class="panel-top">
+            <div class="player-controls" role="group" aria-label="Jogador um">
+              <button
+                type="button"
+                class="joystick"
+                aria-label="Joystick do jogador um. Parte superior: anterior. Parte inferior: próxima."
+              >
+                <span class="joystick-base" aria-hidden="true"></span>
+                <span class="joystick-rotor" aria-hidden="true"
+                  ><span class="joystick-stem"></span
+                  ><span class="joystick-ball"></span
+                ></span>
+              </button>
+              <div class="physical-controls">
+                <button
+                  type="button"
+                  class="physical-control"
+                  data-action="confirm"
+                  aria-label="Jogador um: confirmar"
+                >
+                  <span class="button-cap" aria-hidden="true"></span>A
+                </button>
+                <button
+                  type="button"
+                  class="physical-control"
+                  data-action="back"
+                  aria-label="Jogador um: voltar"
+                >
+                  <span class="button-cap" aria-hidden="true"></span>B
+                </button>
+                <button
+                  type="button"
+                  class="physical-control"
+                  data-action="sound"
+                  aria-label="Jogador um: alternar som"
+                >
+                  <span class="button-cap" aria-hidden="true"></span>C
+                </button>
+                <button
+                  type="button"
+                  class="physical-control"
+                  data-action="next"
+                  aria-label="Jogador um: próxima opção"
+                >
+                  <span class="button-cap" aria-hidden="true"></span>D
+                </button>
+              </div>
+            </div>
+            <div class="player-controls" role="group" aria-label="Jogador dois">
+              <button
+                type="button"
+                class="joystick"
+                aria-label="Joystick do jogador dois. Parte superior: anterior. Parte inferior: próxima."
+              >
+                <span class="joystick-base" aria-hidden="true"></span>
+                <span class="joystick-rotor" aria-hidden="true"
+                  ><span class="joystick-stem"></span
+                  ><span class="joystick-ball"></span
+                ></span>
+              </button>
+              <div class="physical-controls">
+                <button
+                  type="button"
+                  class="physical-control"
+                  data-action="confirm"
+                  aria-label="Jogador dois: confirmar"
+                >
+                  <span class="button-cap" aria-hidden="true"></span>A
+                </button>
+                <button
+                  type="button"
+                  class="physical-control"
+                  data-action="back"
+                  aria-label="Jogador dois: voltar"
+                >
+                  <span class="button-cap" aria-hidden="true"></span>B
+                </button>
+                <button
+                  type="button"
+                  class="physical-control"
+                  data-action="sound"
+                  aria-label="Jogador dois: alternar som"
+                >
+                  <span class="button-cap" aria-hidden="true"></span>C
+                </button>
+                <button
+                  type="button"
+                  class="physical-control"
+                  data-action="next"
+                  aria-label="Jogador dois: próxima opção"
+                >
+                  <span class="button-cap" aria-hidden="true"></span>D
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <footer>
+          <p class="caption">
+            JOYSTICK NAVEGA · A CONFIRMA · B VOLTA · C SOM · D PRÓXIMA
+          </p>
+        </footer>
+      </div>
+    </main>
+    <template id="settings-template">
+      <div class="setting-row">
+        <span>SOM</span
+        ><button
+          class="screen-action"
+          type="button"
+          id="audio-toggle"
+          aria-pressed="true"
+        >
+          LIGADO
+        </button>
+      </div>
+      <div class="setting-row" role="group" aria-label="Volume">
+        <span>VOLUME</span>
+        <div class="volume-controls">
+          <button
+            class="screen-action volume-button"
+            type="button"
+            id="volume-down"
+            aria-label="Diminuir volume"
+          >
+            −
+          </button>
+          <output
+            id="volume-level"
+            aria-label="Volume atual"
+            aria-live="polite"
+          ></output>
+          <button
+            class="screen-action volume-button"
+            type="button"
+            id="volume-up"
+            aria-label="Aumentar volume"
+          >
+            +
+          </button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <label for="brightness">BRILHO</label
+        ><input id="brightness" type="range" min="55" max="125" value="100" />
+      </div>
+    </template>
+  </body>
+</html>

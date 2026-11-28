@@ -1,0 +1,392 @@
+import { images, scenes } from "./content.js";
+import { pages } from "./pages.js";
+
+const byId = (id) => document.getElementById(id);
+const screen = byId("screen");
+const menu = byId("main-menu");
+const content = byId("content-view");
+const title = byId("page-title");
+const eyebrow = byId("page-eyebrow");
+const body = byId("page-body");
+const actions = byId("page-actions");
+const status = byId("status");
+const storageKey = "sorrow-arcade-progress";
+const selections = new Map();
+
+let current = "menu";
+let scene = readProgress();
+let sound = true;
+let volume = 70;
+let brightness = 100;
+let audioContext;
+let galleryIndex = 0;
+let updateGallery;
+let primaryAction;
+
+function readProgress() {
+  try {
+    const saved = localStorage.getItem(storageKey);
+    const index = Number(saved);
+    if (
+      saved !== null &&
+      Number.isInteger(index) &&
+      index >= 0 &&
+      index < scenes.length
+    )
+      return index;
+  } catch {
+    // The current session still works when the browser blocks storage.
+  }
+  return null;
+}
+
+function saveProgress(index) {
+  scene = index;
+  try {
+    localStorage.setItem(storageKey, String(index));
+  } catch {
+    // Keep progress in memory for the current session.
+  }
+}
+
+function beep(frequency = 240) {
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!sound || volume === 0 || !Audio) return;
+
+  try {
+    audioContext ??= new Audio();
+    if (audioContext.state === "suspended")
+      audioContext.resume().catch(() => {});
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    const now = audioContext.currentTime;
+    oscillator.type = "square";
+    oscillator.frequency.setValueAtTime(frequency, now);
+    oscillator.frequency.exponentialRampToValueAtTime(
+      Math.max(65, frequency * 0.55),
+      now + 0.1,
+    );
+    gain.gain.setValueAtTime(Math.max(0.001, (0.018 * volume) / 70), now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+    oscillator.start();
+    oscillator.stop(now + 0.14);
+  } catch {
+    // The controls work even when audio is unavailable.
+  }
+}
+
+function makeElement(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text) element.textContent = text;
+  return element;
+}
+
+function makeButton(label, action, className = "screen-action") {
+  const button = makeElement("button", className, label);
+  button.type = "button";
+  button.addEventListener("click", action);
+  return button;
+}
+
+function setImage(image, name) {
+  image.alt = images[name];
+  image.src = new URL(`../images/${name}.webp`, import.meta.url).href;
+}
+
+function makeImage(name, className) {
+  const image = makeElement("img", className);
+  image.decoding = "async";
+  setImage(image, name);
+  return image;
+}
+
+function wrap(index, length) {
+  return (index + length) % length;
+}
+
+function menuButtons() {
+  return [
+    ...(current === "menu" ? menu : body).querySelectorAll(".menu-option"),
+  ];
+}
+
+function selectOption(index, focus = false) {
+  const buttons = menuButtons();
+  if (!buttons.length) return;
+  const selected = wrap(index, buttons.length);
+  selections.set(current, selected);
+  buttons.forEach((button, position) =>
+    button.classList.toggle("selected", position === selected),
+  );
+  if (focus) buttons[selected].focus();
+}
+
+function activate(page) {
+  if (page === "story" && scene === null) {
+    status.textContent = "NENHUMA PARTIDA PARA CONTINUAR";
+    beep(160);
+    return;
+  }
+  if (page === "trailer" && current === "menu") {
+    saveProgress(0);
+    for (const key of selections.keys()) {
+      if (key !== "menu") selections.delete(key);
+    }
+  }
+  beep(310);
+  render(page);
+}
+
+function back() {
+  if (current === "menu") return;
+  beep(160);
+  render(pages[current].parent);
+}
+
+function linkList(links) {
+  const list = makeElement("ul", "reference-list");
+  for (const { label, url } of links) {
+    const item = makeElement("li");
+    const link = makeElement("a", "screen-action", label);
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    item.append(link);
+    list.append(item);
+  }
+  return list;
+}
+
+function renderGallery(pictures) {
+  const figure = makeElement("figure", "gallery");
+  const image = makeImage(pictures[0], "gallery-image");
+  const caption = makeElement("figcaption");
+  caption.setAttribute("aria-live", "polite");
+  figure.append(image, caption);
+  body.append(figure);
+
+  updateGallery = (delta) => {
+    galleryIndex = wrap(galleryIndex + delta, pictures.length);
+    const name = pictures[galleryIndex];
+    setImage(image, name);
+    caption.textContent =
+      pictures.length > 1
+        ? `${galleryIndex + 1} de ${pictures.length} · ${images[name]}`
+        : images[name];
+    if (delta) beep(220);
+  };
+  updateGallery(0);
+  if (pictures.length > 1) {
+    actions.append(
+      makeButton("← ANTERIOR", () => updateGallery(-1)),
+      makeButton("PRÓXIMA →", () => updateGallery(1), "screen-action primary"),
+    );
+    primaryAction = () => updateGallery(1);
+  }
+}
+
+function renderStory() {
+  const panel = makeElement("div", "story-scene");
+  const image = makeImage(scenes[scene].image);
+  const description = makeElement("p", "story-copy");
+  description.setAttribute("aria-live", "polite");
+  const next = makeButton(
+    scenes[scene].action,
+    () => updateGallery(1),
+    "screen-action primary",
+  );
+  panel.append(image, description);
+  body.append(panel);
+  actions.append(next);
+  primaryAction = () => updateGallery(1);
+  updateGallery = (delta) => {
+    if (delta) {
+      saveProgress(wrap(scene + delta, scenes.length));
+      beep(220);
+    }
+    setImage(image, scenes[scene].image);
+    description.textContent = scenes[scene].description;
+    next.textContent = scenes[scene].action;
+  };
+  updateGallery(0);
+}
+
+function updateSettings() {
+  const toggle = byId("audio-toggle");
+  if (!toggle) return;
+  toggle.textContent = sound ? "LIGADO" : "SILENCIADO";
+  toggle.setAttribute("aria-pressed", String(sound));
+  byId("volume-level").textContent = `${volume}%`;
+  byId("volume-down").disabled = volume === 0;
+  byId("volume-up").disabled = volume === 100;
+}
+
+function toggleSound() {
+  sound = !sound;
+  updateSettings();
+  status.textContent = sound ? "SOM LIGADO" : "SOM SILENCIADO";
+  beep(420);
+}
+
+function changeVolume(delta) {
+  volume = Math.min(100, Math.max(0, volume + delta));
+  updateSettings();
+  beep(300);
+}
+
+function renderSettings() {
+  body.append(byId("settings-template").content.cloneNode(true));
+  updateSettings();
+  byId("audio-toggle").addEventListener("click", toggleSound);
+  byId("volume-down").addEventListener("click", () => changeVolume(-10));
+  byId("volume-up").addEventListener("click", () => changeVolume(10));
+  const slider = byId("brightness");
+  slider.value = brightness;
+  slider.addEventListener("input", () => {
+    brightness = Number(slider.value);
+    screen.style.filter = `brightness(${brightness}%)`;
+  });
+}
+
+function render(page) {
+  current = page;
+  primaryAction = undefined;
+  updateGallery = undefined;
+  galleryIndex = 0;
+  status.textContent = "";
+  menu.hidden = page !== "menu";
+  content.hidden = page === "menu";
+  body.replaceChildren();
+  actions.replaceChildren();
+
+  if (page === "menu") {
+    selectOption(selections.get(page) ?? 0);
+    byId("menu-title").focus();
+    return;
+  }
+
+  const definition = pages[page];
+  title.textContent = definition.title;
+  eyebrow.textContent = definition.eyebrow ?? "";
+  eyebrow.hidden = !definition.eyebrow;
+  if (definition.copy)
+    body.append(makeElement("p", "story-copy", definition.copy));
+  if (definition.trailer) {
+    const placeholder = makeElement("div", "trailer-frame");
+    placeholder.append(makeElement("p", "story-copy", definition.trailer));
+    body.append(placeholder);
+  }
+  if (definition.choices) {
+    const choices = makeElement("nav", "menu-list");
+    choices.setAttribute("aria-label", definition.title);
+    for (const { label, page: destination } of definition.choices) {
+      choices.append(
+        makeButton(label, () => activate(destination), "menu-option"),
+      );
+    }
+    body.append(choices);
+    selectOption(selections.get(page) ?? 0);
+  }
+  if (definition.collection) {
+    const collection = makeElement("div", "art-gallery");
+    for (const image of definition.collection)
+      collection.append(makeImage(image));
+    body.append(collection);
+  }
+  if (definition.gallery) renderGallery(definition.gallery);
+  if (definition.links) body.append(linkList(definition.links));
+  if (page === "options") renderSettings();
+  if (page === "story") renderStory();
+  if (definition.actions) {
+    for (const { label, page: destination } of definition.actions) {
+      const action = () => activate(destination);
+      actions.append(makeButton(label, action, "screen-action primary"));
+      primaryAction ??= action;
+    }
+  }
+  actions.append(makeButton(definition.backLabel ?? "← VOLTAR", back));
+  title.focus();
+}
+
+function move(delta) {
+  if (menuButtons().length) {
+    selectOption((selections.get(current) ?? 0) + delta, true);
+    beep(210);
+  } else if (updateGallery) {
+    updateGallery(delta);
+  } else if (current === "options") {
+    changeVolume(delta * 10);
+  } else if (delta > 0) {
+    primaryAction?.();
+  }
+}
+
+function confirm() {
+  const selected = menuButtons()[selections.get(current) ?? 0];
+  if (selected) selected.click();
+  else primaryAction?.();
+}
+
+for (const button of menu.querySelectorAll("[data-page]")) {
+  button.addEventListener("click", () => {
+    selectOption(menuButtons().indexOf(button));
+    activate(button.dataset.page);
+  });
+}
+
+screen.addEventListener("focusin", (event) => {
+  const index = menuButtons().indexOf(event.target);
+  if (index !== -1) selectOption(index);
+});
+
+const arcadeActions = {
+  confirm,
+  back,
+  sound: toggleSound,
+  next: () => move(1),
+};
+for (const button of document.querySelectorAll(".physical-control")) {
+  button.addEventListener("click", arcadeActions[button.dataset.action]);
+}
+
+for (const stick of document.querySelectorAll(".joystick")) {
+  stick.addEventListener("pointermove", (event) => {
+    const box = stick.getBoundingClientRect();
+    const x = event.clientX - (box.left + box.width / 2);
+    const y = event.clientY - (box.top + box.height * 0.45);
+    const angle = Math.max(
+      -32,
+      Math.min(32, (Math.atan2(x, -y) * 180) / Math.PI),
+    );
+    stick.style.setProperty("--stick-angle", `${angle}deg`);
+  });
+  stick.addEventListener("pointerleave", () =>
+    stick.style.removeProperty("--stick-angle"),
+  );
+  stick.addEventListener("click", (event) => {
+    const box = stick.getBoundingClientRect();
+    move(
+      event.detail === 0 || event.clientY >= box.top + box.height / 2 ? 1 : -1,
+    );
+  });
+}
+
+const keyboardActions = {
+  ArrowUp: () => move(-1),
+  ArrowDown: () => move(1),
+  Enter: confirm,
+  Escape: back,
+};
+document.addEventListener("keydown", (event) => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented)
+    return;
+  if (event.target.matches("input") && event.key !== "Escape") return;
+  if (event.key === "Enter" && event.target.matches("a, button")) return;
+  const action = keyboardActions[event.key];
+  if (!action) return;
+  event.preventDefault();
+  action();
+});

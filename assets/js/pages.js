@@ -169,7 +169,6 @@ export const pages = {
     parent: "art",
     copy: "A Chimera representa a fusão de carne e tecnologia que define os monstros híbridos do projeto.",
     gallery: ["chimera-one", "chimera-two"],
-    gallery: ["1000469510.jpg", "1000469512.jpg"],
   },
   "gameplay-menu": {
     title: "Jogabilidade",

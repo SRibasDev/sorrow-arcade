@@ -137,7 +137,7 @@ export const pages = {
     title: "História",
     parent: "topics",
     copy: texts.history,
-    gallery: ["1000469445.jpg", "1000469443.jpg", "1000469441.jpg"],
+    gallery: ["IMG-20261129-WA0056.jpg", "IMG-20261129-WA0055.jpg", "IMG-20261129-WA0054.jpg"],
   },
   art: {
     title: "Desenho e criação",

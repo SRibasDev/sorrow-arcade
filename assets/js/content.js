@@ -1,7 +1,7 @@
 export const images = {
-  "1000469445.jpg": "Esboço de personagem feminina",
-  "1000469443.jpg": "Esboço de uma família",
-  "1000469441.jpg": "Esboço de personagem masculino",
+  "IMG-20261129-WA0056.jpg": "Esboço de personagem feminina",
+  "IMG-20261129-WA0055.jpg": "Esboço de uma família",
+  "IMG-20261129-WA0054.jpg": "Esboço de personagem masculino",
   lorena: "Imagem anexada de Lorena",
   "discarded-character": "Desenho à mão de um personagem descartado",
   "camera-one": "Desenho de uma criatura feito em um caderno",

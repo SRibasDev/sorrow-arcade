@@ -184,7 +184,11 @@ export const pages = {
     parent: "gameplay-menu",
     video: "exploracao.mp4",
   },
-  privacy: { title: "LGPD/Marketing", parent: "topics", copy: texts.privacy },
+  privacy: {
+    title: "LGPD/Marketing",
+    parent: "topics",
+    copy: "O jogo é 16+, para PC, com compra única e sem microtransações, vendido na Steam e no itch.io. O público é a persona João, de 20 a 35 anos, mais os jogadores de 16 e 17 anos. A divulgação usa demo gratuita, Discord, devlog, trailer e criadores brasileiros de terror e RPG. Como pode haver coleta de dados (e-mail, uso, relatórios de erro), é preciso ter política de privacidade e coletar só o necessário. Adolescentes têm proteção especial pela LGPD e pelo ECA Digital, e por isso a classificação 16+ deve aparecer na loja e nas peças. Nada deve ser direcionado a menores de 16 anos, e toda divulgação paga de criadores deve ser identificada como publicidade (CONAR).",
+  },
   conclusion: {
     title: "Considerações finais",
     parent: "topics",

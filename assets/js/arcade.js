@@ -226,6 +226,7 @@ function updateSettings() {
 
 function toggleSound() {
   sound = !sound;
+  body.querySelectorAll("video").forEach((video) => { video.muted = !sound; });
   updateSettings();
   status.textContent = sound ? "SOM LIGADO" : "SOM SILENCIADO";
   beep(420);
@@ -252,6 +253,7 @@ function renderSettings() {
 }
 
 function render(page) {
+  body.querySelectorAll("video").forEach((video) => video.pause());
   current = page;
   primaryAction = undefined;
   updateGallery = undefined;
@@ -295,6 +297,27 @@ function render(page) {
     for (const image of definition.collection)
       collection.append(makeImage(image));
     body.append(collection);
+  }
+  if (definition.picture)
+    body.append(makeImage(definition.picture, "single-picture"));
+  if (definition.video) {
+    const video = makeElement("video", "gameplay-video");
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    video.muted = !sound;
+    video.volume = volume / 100;
+    video.setAttribute("aria-label", definition.title);
+    video.addEventListener("error", () => {
+      status.textContent = "VÍDEO INDISPONÍVEL NO MOMENTO";
+    });
+    video.src = new URL(`../videos/${definition.video}`, import.meta.url).href;
+    body.append(video);
+    primaryAction = () => {
+      if (video.paused) video.play().catch(() => {});
+      else video.pause();
+    };
+    video.play().catch(() => {});
   }
   if (definition.gallery) renderGallery(definition.gallery);
   if (definition.links) body.append(linkList(definition.links));
@@ -383,7 +406,7 @@ const keyboardActions = {
 document.addEventListener("keydown", (event) => {
   if (event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented)
     return;
-  if (event.target.matches("input") && event.key !== "Escape") return;
+  if (event.target.matches("input, video") && event.key !== "Escape") return;
   if (event.key === "Enter" && event.target.matches("a, button")) return;
   const action = keyboardActions[event.key];
   if (!action) return;

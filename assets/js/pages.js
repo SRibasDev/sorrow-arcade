@@ -21,66 +21,35 @@ export const pages = {
       choice("DESENHO/CRIAÇÃO", "art"),
       choice("MÚSICA", "music"),
       choice("JOGABILIDADE", "gameplay-menu"),
-      choice("PROGRAMAÇÃO", "programming"),
       choice("LGPD/MARKETING", "privacy"),
     ],
   },
   references: {
     title: "Referências",
     parent: "topics",
-    choices: [
-      choice("REFERÊNCIAS DA HISTÓRIA", "history-references"),
-      choice("REFERÊNCIAS DOS PERSONAGENS", "character-references"),
-      choice("REFERÊNCIAS MUSICAIS", "music-references"),
-    ],
-  },
-  "history-references": {
-    title: "Referências da história",
-    parent: "references",
+    copy: "O Câmera se inspira na Singularidade e combina vigilância, tecnologia e horror.",
     links: [
       reference("Fear & Hunger", "https://mirohaver.itch.io/fear-hunger"),
       reference("Arcane", "https://www.netflix.com/title/81435684"),
       reference("Resident Evil", "https://www.residentevil.com/"),
-      reference(
-        "Sweet Home (1989)",
-        "https://en.wikipedia.org/wiki/Sweet_Home_(video_game)",
-      ),
-      reference(
-        "Look Outside",
-        "https://store.steampowered.com/app/3373660/Look_Outside/",
-      ),
+      reference("Sweet Home (1989)", "https://en.wikipedia.org/wiki/Sweet_Home_(video_game)"),
+      reference("Look Outside", "https://store.steampowered.com/app/3373660/Look_Outside/"),
+      reference("A Singularidade", "https://deadbydaylight.com/game/characters/the-singularity/"),
+      reference("KMFDM", "https://www.kmfdm.net/"),
     ],
-  },
-  "character-references": {
-    title: "Referências dos personagens",
-    parent: "references",
-    copy: "O Câmera se inspira na Singularidade e combina vigilância, tecnologia e horror.",
-    choices: [choice("DOSSIÊ DE LORENA", "lorena")],
-    links: [
-      reference(
-        "A Singularidade",
-        "https://deadbydaylight.com/game/characters/the-singularity/",
-      ),
-    ],
+    actions: [choice("DOSSIÊ DE LORENA", "lorena")],
   },
   lorena: {
     title: "Lorena",
     eyebrow: "DOSSIÊ // NÃO CONFIE NA TELA",
-    parent: "character-references",
+    parent: "references",
     copy: "Compositora e documentarista, Lorena trabalha com documentos, registros e pesquisa documental. Chamada de “Jovem Menina” pelos amigos, ela é desconfiada e obstinada e nunca abandona alguém para trás. Faz slides no tempo livre e organiza pistas em imagens que revelam rastros.",
     gallery: ["lorena"],
-  },
-  "music-references": {
-    title: "Referências musicais",
-    parent: "references",
-    gallery: ["reference-music-one", "reference-music-two"],
-    links: [reference("KMFDM", "https://www.kmfdm.net/")],
   },
   music: {
     title: "Música",
     parent: "topics",
-    gallery: ["reference-music-one", "reference-music-two"],
-    links: [reference("KMFDM", "https://www.kmfdm.net/")],
+    picture: "reference-music-one",
   },
   history: { title: "História", parent: "topics", copy: texts.history },
   art: {
@@ -123,22 +92,17 @@ export const pages = {
   "gameplay-menu": {
     title: "Jogabilidade",
     parent: "topics",
-    choices: [choice("AMULETOS", "amulets"), choice("GAMEPLAY", "gameplay")],
+    choices: [choice("COMBATE", "combat"), choice("EXPLORAÇÃO", "exploration")],
   },
-  amulets: {
-    title: "Amuletos",
+  combat: {
+    title: "Combate",
     parent: "gameplay-menu",
-    gallery: ["amulets-one", "amulets-two", "amulets-three"],
+    video: "combate.mp4",
   },
-  gameplay: {
-    title: "Gameplay",
+  exploration: {
+    title: "Exploração",
     parent: "gameplay-menu",
-    copy: texts.gameplay,
-  },
-  programming: {
-    title: "Programação",
-    parent: "topics",
-    copy: texts.programming,
+    video: "exploracao.mp4",
   },
   privacy: { title: "LGPD/Marketing", parent: "topics", copy: texts.privacy },
   story: { title: "História", parent: "menu" },

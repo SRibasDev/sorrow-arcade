@@ -746,3 +746,15 @@ button:disabled {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Gameplay videos and single music photograph. */
+.gameplay-video,
+.single-picture {
+  display: block;
+  width: min(100%, 800px);
+  max-height: min(54vh, 480px);
+  object-fit: contain;
+  background: #101410;
+  border: 3px solid #171a14;
+}
+.gameplay-video { aspect-ratio: 16 / 9; }

@@ -1,7 +1,6 @@
 import { texts } from "./content.js";
 
 const choice = (label, page) => ({ label, page });
-const reference = (label, url) => ({ label, url });
 
 export const pages = {
   trailer: {
@@ -67,12 +66,6 @@ export const pages = {
         "url": "https://en.wikipedia.org/wiki/Sweet_Home_(video_game)"
       }
     ],
-    copy: "O Câmera se inspira na Singularidade e combina vigilância, tecnologia e horror.",
-    links: [
-      reference("A Singularidade", "https://deadbydaylight.com/game/characters/the-singularity/"),
-      reference("KMFDM", "https://www.kmfdm.net/"),
-    ],
-    actions: [choice("DOSSIÊ DE LORENA", "lorena")],
   },
   "more-references": {
     title: "Mais referências",

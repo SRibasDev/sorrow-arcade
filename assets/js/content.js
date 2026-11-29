@@ -1,4 +1,6 @@
 export const images = {
+  "chimera-one": "Chimera — primeira versão em pixel art",
+  "chimera-two": "Chimera — segunda versão em pixel art",
   "1000469510.jpg": "Chimera — primeira arte",
   "1000469512.jpg": "Chimera — segunda arte",
   "IMG-20261129-WA0056.jpg": "Esboço de personagem feminina",

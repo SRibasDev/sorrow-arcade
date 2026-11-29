@@ -93,7 +93,8 @@ function makeButton(label, action, className = "screen-action") {
 
 function setImage(image, name) {
   image.alt = images[name];
-  image.src = new URL(`../images/${name}.webp`, import.meta.url).href;
+  const filename = name.endsWith(".jpg") ? name : `${name}.webp`;
+  image.src = new URL(`../images/${filename}`, import.meta.url).href;
 }
 
 function makeImage(name, className) {

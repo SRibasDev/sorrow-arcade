@@ -10,6 +10,17 @@ const eyebrow = byId("page-eyebrow");
 const body = byId("page-body");
 const actions = byId("page-actions");
 const status = byId("status");
+const menuLogo = byId("menu-logo");
+const menuTitleFallback = byId("menu-title-fallback");
+function revealMenuLogo() {
+  if (menuLogo.naturalWidth > 0) {
+    menuLogo.hidden = false;
+    menuTitleFallback.hidden = true;
+  }
+}
+menuLogo.addEventListener("load", revealMenuLogo);
+if (menuLogo.complete) revealMenuLogo();
+
 const storageKey = "sorrow-arcade-progress";
 const selections = new Map();
 

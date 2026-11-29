@@ -812,3 +812,8 @@ button:disabled {
 .reference-viewport { position: relative; }
 .reference-media.reference-portrait { aspect-ratio: auto; height: clamp(230px, 43vh, 420px); }
 .reference-media.reference-portrait .reference-cover { min-height: 0; object-fit: contain; }
+
+/* Original artwork in the arcade title area; preserve the menu on small screens. */
+#menu-title { width: 100%; display: grid; place-items: center; }
+.menu-logo { display: block; width: min(100%, 410px); height: auto; max-height: clamp(120px, 27vh, 245px); object-fit: contain; filter: drop-shadow(3px 4px 2px #101410); }
+#menu-title [hidden] { display: none !important; }

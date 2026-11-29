@@ -146,7 +146,6 @@ export const pages = {
       choice("CÂMERA", "camera"),
       choice("RATO", "rat"),
       choice("CHIMERA", "chimera"),
-      choice("PERSONAGEM DESCARTADO", "discarded"),
     ],
   },
   oliver: {
@@ -169,11 +168,6 @@ export const pages = {
     title: "Chimera",
     parent: "art",
     copy: "A Chimera representa a fusão de carne e tecnologia que define os monstros híbridos do projeto.",
-  },
-  discarded: {
-    title: "Personagem descartado",
-    parent: "art",
-    gallery: ["discarded-character"],
   },
   "gameplay-menu": {
     title: "Jogabilidade",

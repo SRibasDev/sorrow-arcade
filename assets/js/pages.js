@@ -146,7 +146,7 @@ export const pages = {
       choice("OLIVER", "oliver"),
       choice("CÂMERA", "camera"),
       choice("RATO", "rat"),
-      choice("CHIMERA", "chimera"),
+      choice("QUIMERA", "chimera"),
     ],
   },
   oliver: {
@@ -173,9 +173,9 @@ export const pages = {
     gallery: ["rat-one", "rat-two", "rat-three"],
   },
   chimera: {
-    title: "Chimera",
+    title: "Quimera",
     parent: "art",
-    gallery: ["chimera-one", "chimera-two"],
+    gallery: ["chimera-one", "chimera-two", "quimera-combate.gif"],
   },
   "gameplay-menu": {
     title: "Jogabilidade",

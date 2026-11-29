@@ -1,8 +1,9 @@
 export const images = {
   "oliver-concept-digital-crop.svg": "Desenho digital de Oliver",
   "oliver-concept-sketch-crop.svg": "Esboço de Oliver no caderno",
-  "chimera-one": "Chimera — primeira versão em pixel art",
-  "chimera-two": "Chimera — segunda versão em pixel art",
+  "chimera-one": "Quimera — primeira versão em pixel art",
+  "quimera-combate.gif": "Quimera — animação de combate",
+  "chimera-two": "Quimera — segunda versão em pixel art",
   "IMG-20261129-WA0056.jpg": "Esboço de personagem feminina",
   "IMG-20261129-WA0055.jpg": "Esboço de uma família",
   "IMG-20261129-WA0054.jpg": "Esboço de personagem masculino",

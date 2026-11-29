@@ -104,7 +104,7 @@ function makeButton(label, action, className = "screen-action") {
 
 function setImage(image, name) {
   image.alt = images[name];
-  const filename = /\.(jpg|svg)$/i.test(name) ? name : `${name}.webp`;
+  const filename = /\.(jpg|svg|gif)$/i.test(name) ? name : `${name}.webp`;
   image.src = new URL(`../images/${filename}`, import.meta.url).href;
 }
 

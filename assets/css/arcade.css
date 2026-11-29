@@ -807,3 +807,8 @@ button:disabled {
   .reference-card.reference-animate { opacity: 1; transform: none; transition: none; }
   .reference-progress span { transition: none; }
 }
+
+/* Keep portrait and square illustrations fully visible in the archive. */
+.reference-viewport { position: relative; }
+.reference-media.reference-portrait { aspect-ratio: auto; height: clamp(230px, 43vh, 420px); }
+.reference-media.reference-portrait .reference-cover { min-height: 0; object-fit: contain; }

@@ -27,40 +27,42 @@ export const pages = {
   references: {
     title: "Referências",
     parent: "topics",
+    referencePack: 1,
+    nextReferences: "more-references",
     references: [
       {
         "title": "Resident Evil",
-        "image": "1000469193.jpg",
+        "image": "IMG-20261128-WA0176.jpg",
         "tag": "Survival horror",
         "url": "https://www.residentevil.com/"
       },
       {
         "title": "Fear & Hunger",
-        "image": "1000469191.jpg",
+        "image": "IMG-20261128-WA0175.jpg",
         "tag": "Combate e dificuldade",
         "url": "https://mirohaver.itch.io/fear-hunger"
       },
       {
         "title": "Look Outside",
-        "image": "1000469203.jpg",
+        "image": "IMG-20261128-WA0180.jpg",
         "tag": "Identidade visual e criaturas",
         "url": "https://store.steampowered.com/app/3373660/Look_Outside/"
       },
       {
         "title": "The Binding of Isaac",
-        "image": "1000469200.jpg",
+        "image": "IMG-20261128-WA0179.jpg",
         "tag": "Referência visual",
         "url": "https://store.steampowered.com/app/250900/The_Binding_of_Isaac_Rebirth/"
       },
       {
         "title": "Arcane",
-        "image": "1000469198.jpg",
+        "image": "IMG-20261128-WA0178.jpg",
         "tag": "Narrativa e personagens",
         "url": "https://www.netflix.com/title/81435684"
       },
       {
         "title": "Sweet Home (1989)",
-        "image": "1000469195.jpg",
+        "image": "IMG-20261128-WA0177.jpg",
         "tag": "Exploração e documentos",
         "url": "https://en.wikipedia.org/wiki/Sweet_Home_(video_game)"
       }
@@ -71,6 +73,60 @@ export const pages = {
       reference("KMFDM", "https://www.kmfdm.net/"),
     ],
     actions: [choice("DOSSIÊ DE LORENA", "lorena")],
+  },
+  "more-references": {
+    title: "Mais referências",
+    parent: "references",
+    referencePack: 2,
+    nextReferences: "sound-references",
+    references: [
+      {
+        "title": "Look Outside",
+        "image": "IMG-20261128-WA0173.jpg",
+        "tag": "Combate e horror",
+        "url": "https://store.steampowered.com/app/3373660/Look_Outside/"
+      },
+      {
+        "title": "A Singularidade",
+        "image": "IMG-20261128-WA0174.jpg",
+        "tag": "Carne e tecnologia",
+        "portrait": true,
+        "url": "https://deadbydaylight.com/game/characters/the-singularity/"
+      },
+      {
+        "title": "Resident Evil 2",
+        "image": "IMG-20261128-WA0181.jpg",
+        "tag": "Mutações e horror corporal",
+        "url": "https://www.residentevil.com/"
+      }
+    ],
+    backLabel: "← REFERÊNCIAS ANTERIORES",
+  },
+  "sound-references": {
+    title: "Referências musicais",
+    parent: "more-references",
+    referencePack: 3,
+    references: [
+      {
+        "title": "Música concreta",
+        "image": "IMG-20261128-WA0182.jpg",
+        "tag": "Experimentação sonora",
+        "portrait": true
+      },
+      {
+        "title": "KMFDM",
+        "image": "IMG-20261128-WA0183.jpg",
+        "tag": "Música industrial",
+        "portrait": true,
+        "url": "https://www.kmfdm.net/"
+      },
+      {
+        "title": "Instrumentos experimentais",
+        "image": "IMG-20261128-WA0184.jpg",
+        "tag": "Texturas e sonoridades"
+      }
+    ],
+    backLabel: "← REFERÊNCIAS ANTERIORES",
   },
   lorena: {
     title: "Lorena",

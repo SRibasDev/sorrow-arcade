@@ -190,12 +190,12 @@ function renderGallery(pictures) {
 
 // Reference cards use native scrolling and the arcade navigation controls.
 let referenceObserver;
-function renderReferences(items) {
+function renderReferences(items, nextPage, pack = 1) {
   const panel = makeElement("section", "reference-gallery");
   panel.setAttribute("aria-label", "Galeria de referências");
   const header = makeElement("div", "reference-header");
-  header.append(makeElement("span", "reference-label", "ARQUIVO // INSPIRAÇÕES"));
-  const counter = makeElement("span", "reference-count", "01 / 06");
+  header.append(makeElement("span", "reference-label", `ARQUIVO // ${String(pack).padStart(2, "0")} DE 03`));
+  const counter = makeElement("span", "reference-count");
   counter.setAttribute("aria-live", "polite");
   header.append(counter);
   const progress = makeElement("div", "reference-progress");
@@ -208,8 +208,8 @@ function renderReferences(items) {
   viewport.setAttribute("aria-label", "Referências. Role para navegar pelas imagens.");
   const cards = items.map((item, index) => {
     const card = makeElement("article", "reference-card");
+    const media = makeElement("div", item.portrait ? "reference-media reference-portrait" : "reference-media");
     const image = makeElement("img", "reference-cover");
-    image.src = new URL(`../images/${item.image}`, import.meta.url).href;
     image.alt = `Arte de referência: ${item.title}`;
     image.loading = index === 0 ? "eager" : "lazy";
     image.decoding = "async";
@@ -217,36 +217,49 @@ function renderReferences(items) {
       image.hidden = true;
       media.append(makeElement("span", "reference-unavailable", "IMAGEM INDISPONÍVEL"));
     }, { once: true });
-    const media = makeElement("div", "reference-media");
+    image.src = new URL(`../images/${item.image}`, import.meta.url).href;
     media.append(image);
     const detail = makeElement("div", "reference-detail");
-    const meta = makeElement("span", "reference-label", `0${index + 1} // ${item.tag}`);
-    const heading = makeElement("h3", "reference-title", item.title);
-    const link = makeElement("a", "screen-action", "VER REFERÊNCIA ↗");
-    link.href = item.url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    detail.append(meta, heading, link);
+    detail.append(makeElement("span", "reference-label", `0${index + 1} // ${item.tag}`),
+      makeElement("h3", "reference-title", item.title));
+    if (item.url) {
+      const link = makeElement("a", "screen-action", "VER REFERÊNCIA ↗");
+      link.href = item.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      detail.append(link);
+    }
     card.append(media, detail);
     viewport.append(card);
     return card;
   });
-  panel.append(header, progress, viewport, makeElement("p", "reference-hint", "ROLE PARA EXPLORAR · JOYSTICK NAVEGA"));
+  const controls = makeElement("div", "reference-controls");
+  const previous = makeButton("← ANTERIOR", () => updateGallery(-1));
+  const forward = makeButton("PRÓXIMA →", () => updateGallery(1), "screen-action primary");
+  controls.append(previous, forward);
+  panel.append(header, progress, viewport,
+    makeElement("p", "reference-hint", "ROLE PARA EXPLORAR · JOYSTICK NAVEGA"), controls);
   body.prepend(panel);
+
   let active = 0;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const atEnd = () => viewport.scrollTop + viewport.clientHeight >= viewport.scrollHeight - 6;
   const show = (index) => {
     active = index;
     counter.textContent = `${String(index + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`;
     bar.style.width = `${(index + 1) * 100 / items.length}%`;
+    previous.disabled = index === 0;
+    forward.disabled = index === cards.length - 1 && atEnd() && !nextPage;
+    forward.textContent = index === cards.length - 1 && atEnd()
+      ? (nextPage ? "Próximas →" : "FIM DO ARQUIVO") : "PRÓXIMA →";
   };
   show(0);
   if ("IntersectionObserver" in window && !reduceMotion) {
-    referenceObserver = new IntersectionObserver((entries) => {
+    referenceObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add("reference-visible");
-          referenceObserver?.unobserve(entry.target);
+          observer.unobserve(entry.target);
         }
       });
     }, { root: viewport, threshold: 0.12 });
@@ -256,23 +269,23 @@ function renderReferences(items) {
     });
   }
   viewport.addEventListener("scroll", () => {
-    const top = viewport.getBoundingClientRect().top;
     const nearest = cards.reduce((best, card, i) =>
-      Math.abs(card.getBoundingClientRect().top - top) <
-      Math.abs(cards[best].getBoundingClientRect().top - top) ? i : best, 0);
-    show(nearest);
+      Math.abs(card.offsetTop - viewport.scrollTop) <
+      Math.abs(cards[best].offsetTop - viewport.scrollTop) ? i : best, 0);
+    show(atEnd() ? cards.length - 1 : nearest);
   }, { passive: true });
   updateGallery = (delta) => {
+    if (delta > 0 && active === cards.length - 1) {
+      if (atEnd() && nextPage) activate(nextPage);
+      else if (!atEnd()) viewport.scrollTo({ top: viewport.scrollHeight, behavior: reduceMotion ? "auto" : "smooth" });
+      return;
+    }
     const next = Math.min(cards.length - 1, Math.max(0, active + delta));
-    const offset = cards[next].getBoundingClientRect().top - viewport.getBoundingClientRect().top + viewport.scrollTop;
-    viewport.scrollTo({ top: offset, behavior: reduceMotion ? "instant" : "smooth" });
+    viewport.scrollTo({ top: cards[next].offsetTop, behavior: reduceMotion ? "auto" : "smooth" });
     show(next);
   };
   primaryAction = () => updateGallery(1);
-  const controls = makeElement("div", "reference-controls");
-  controls.append(makeButton("← ANTERIOR", () => updateGallery(-1)),
-    makeButton("PRÓXIMA →", () => updateGallery(1), "screen-action primary"));
-  panel.append(controls);
+  window.requestAnimationFrame(() => { if (panel.isConnected) show(0); });
 }
 
 function renderStory() {
@@ -409,7 +422,7 @@ function render(page) {
     video.play().catch(() => {});
   }
   if (definition.gallery) renderGallery(definition.gallery);
-  if (definition.references) renderReferences(definition.references);
+  if (definition.references) renderReferences(definition.references, definition.nextReferences, definition.referencePack);
   if (definition.links) body.append(linkList(definition.links));
   if (page === "options") renderSettings();
   if (page === "story") renderStory();

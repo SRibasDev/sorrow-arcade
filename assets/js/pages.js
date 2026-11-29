@@ -21,6 +21,7 @@ export const pages = {
       choice("MÚSICA", "music"),
       choice("JOGABILIDADE", "gameplay-menu"),
       choice("LGPD/MARKETING", "privacy"),
+      choice("CONSIDERAÇÕES FINAIS", "conclusion"),
     ],
   },
   references: {
@@ -184,6 +185,11 @@ export const pages = {
     video: "exploracao.mp4",
   },
   privacy: { title: "LGPD/Marketing", parent: "topics", copy: texts.privacy },
+  conclusion: {
+    title: "Considerações finais",
+    parent: "topics",
+    copy: "Sorrow entrega uma demo funcional de uma fase, com história, exploração, combate por turnos e gerenciamento de vida e sanidade. A equipe aprendeu a Godot do zero e planejou o jogo como produto, com marketing e análise legal. Faltam testes com jogadores, mais fases, licenças regularizadas e registro da marca.",
+  },
   story: { title: "História", parent: "menu" },
   options: {
     title: "Opções",

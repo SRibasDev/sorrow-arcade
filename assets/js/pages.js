@@ -151,7 +151,6 @@ export const pages = {
   oliver: {
     title: "Oliver",
     parent: "art",
-    copy: texts.oliver,
     collection: ["art-one", "art-two", "art-three", "art-four", "art-five"],
   },
   camera: {
@@ -167,7 +166,6 @@ export const pages = {
   chimera: {
     title: "Chimera",
     parent: "art",
-    copy: "A Chimera representa a fusão de carne e tecnologia que define os monstros híbridos do projeto.",
     gallery: ["chimera-one", "chimera-two"],
   },
   "gameplay-menu": {

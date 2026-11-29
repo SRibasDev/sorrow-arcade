@@ -115,7 +115,7 @@ export const pages = {
         "url": "https://www.kmfdm.net/"
       },
       {
-        "title": "Instrumentos experimentais",
+        "title": "Risveglio di una Città",
         "image": "IMG-20261128-WA0184.jpg",
         "tag": "Texturas e sonoridades"
       }

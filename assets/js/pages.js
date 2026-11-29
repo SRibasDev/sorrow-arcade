@@ -136,7 +136,6 @@ export const pages = {
   history: {
     title: "História",
     parent: "topics",
-    copy: texts.history,
     gallery: ["IMG-20261129-WA0056.jpg", "IMG-20261129-WA0055.jpg", "IMG-20261129-WA0054.jpg"],
   },
   art: {

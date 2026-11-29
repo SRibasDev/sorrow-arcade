@@ -821,3 +821,9 @@ button:disabled {
 /* Keep the pixel-art sprites crisp when scaled. */
 .gallery-image[src$="chimera-one.webp"],
 .gallery-image[src$="chimera-two.webp"] { image-rendering: pixelated; object-fit: contain; }
+
+/* Oliver: ordered concept art and original looping animation clips. */
+.mixed-art-gallery { grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); align-items: start; }
+.art-media { margin: 0; min-width: 0; }
+.art-media[hidden] { display: none !important; }
+.mixed-art-gallery img, .mixed-art-gallery video { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: #151c16; border: 3px solid #171a14; }

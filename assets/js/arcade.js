@@ -300,6 +300,34 @@ function renderReferences(items, nextPage, pack = 1) {
   window.requestAnimationFrame(() => { if (panel.isConnected) show(0); });
 }
 
+function renderMediaCollection(items) {
+  const collection = makeElement("div", "art-gallery mixed-art-gallery");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  items.forEach((item, index) => {
+    const figure = makeElement("figure", "art-media");
+    let media;
+    if (item.video) {
+      media = makeElement("video", "art-loop");
+      media.loop = true;
+      media.muted = true;
+      media.defaultMuted = true;
+      media.playsInline = true;
+      media.autoplay = !reducedMotion;
+      media.controls = true;
+      media.preload = "metadata";
+      media.setAttribute("aria-label", `Animação de Oliver ${index - 3}`);
+      media.addEventListener("error", () => figure.hidden = true, { once: true });
+      media.src = new URL(`../videos/${item.video}`, import.meta.url).href;
+    } else {
+      media = makeImage(item.image);
+      media.addEventListener("error", () => figure.hidden = true, { once: true });
+    }
+    figure.append(media);
+    collection.append(figure);
+  });
+  body.append(collection);
+}
+
 function renderStory() {
   const panel = makeElement("div", "story-scene");
   const image = makeImage(scenes[scene].image);
@@ -338,7 +366,7 @@ function updateSettings() {
 
 function toggleSound() {
   sound = !sound;
-  body.querySelectorAll("video").forEach((video) => { video.muted = !sound; });
+  body.querySelectorAll("video:not(.art-loop)").forEach((video) => { video.muted = !sound; });
   updateSettings();
   status.textContent = sound ? "SOM LIGADO" : "SOM SILENCIADO";
   beep(420);
@@ -412,6 +440,7 @@ function render(page) {
       collection.append(makeImage(image));
     body.append(collection);
   }
+  if (definition.mediaCollection) renderMediaCollection(definition.mediaCollection);
   if (definition.picture)
     body.append(makeImage(definition.picture, "single-picture"));
   if (definition.video) {

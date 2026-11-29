@@ -152,7 +152,15 @@ export const pages = {
   oliver: {
     title: "Oliver",
     parent: "art",
-    collection: ["art-one", "art-two", "art-three", "art-four", "art-five"],
+    mediaCollection: [
+      { image: "1000469451.jpg" },
+      { image: "1000469449.jpg" },
+      { image: "art-one" },
+      { image: "art-two" },
+      { video: "1000469724.mp4" },
+      { video: "1000469725.mp4" },
+      { video: "1000469453.mp4" },
+    ],
   },
   camera: {
     title: "Câmera",

@@ -153,8 +153,8 @@ export const pages = {
     title: "Oliver",
     parent: "art",
     mediaCollection: [
-      { image: "1000469451.jpg" },
-      { image: "1000469449.jpg" },
+      { image: "oliver-concept-digital" },
+      { image: "oliver-concept-sketch" },
       { image: "art-one" },
       { image: "art-two" },
       { video: "1000469724.mp4" },

@@ -1,6 +1,6 @@
 export const images = {
-  "1000469451.jpg": "Desenho digital de Oliver",
-  "1000469449.jpg": "Esboço de Oliver no caderno",
+  "oliver-concept-digital": "Desenho digital de Oliver",
+  "oliver-concept-sketch": "Esboço de Oliver no caderno",
   "chimera-one": "Chimera — primeira versão em pixel art",
   "chimera-two": "Chimera — segunda versão em pixel art",
   "IMG-20261129-WA0056.jpg": "Esboço de personagem feminina",

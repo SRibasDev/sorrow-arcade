@@ -188,6 +188,93 @@ function renderGallery(pictures) {
   }
 }
 
+// Reference cards use native scrolling and the arcade navigation controls.
+let referenceObserver;
+function renderReferences(items) {
+  const panel = makeElement("section", "reference-gallery");
+  panel.setAttribute("aria-label", "Galeria de referências");
+  const header = makeElement("div", "reference-header");
+  header.append(makeElement("span", "reference-label", "ARQUIVO // INSPIRAÇÕES"));
+  const counter = makeElement("span", "reference-count", "01 / 06");
+  counter.setAttribute("aria-live", "polite");
+  header.append(counter);
+  const progress = makeElement("div", "reference-progress");
+  progress.setAttribute("aria-hidden", "true");
+  const bar = makeElement("span");
+  progress.append(bar);
+  const viewport = makeElement("div", "reference-viewport");
+  viewport.tabIndex = 0;
+  viewport.setAttribute("role", "region");
+  viewport.setAttribute("aria-label", "Referências. Role para navegar pelas imagens.");
+  const cards = items.map((item, index) => {
+    const card = makeElement("article", "reference-card");
+    const image = makeElement("img", "reference-cover");
+    image.src = new URL(`../images/${item.image}`, import.meta.url).href;
+    image.alt = `Arte de referência: ${item.title}`;
+    image.loading = index === 0 ? "eager" : "lazy";
+    image.decoding = "async";
+    image.addEventListener("error", () => {
+      image.hidden = true;
+      media.append(makeElement("span", "reference-unavailable", "IMAGEM INDISPONÍVEL"));
+    }, { once: true });
+    const media = makeElement("div", "reference-media");
+    media.append(image);
+    const detail = makeElement("div", "reference-detail");
+    const meta = makeElement("span", "reference-label", `0${index + 1} // ${item.tag}`);
+    const heading = makeElement("h3", "reference-title", item.title);
+    const link = makeElement("a", "screen-action", "VER REFERÊNCIA ↗");
+    link.href = item.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    detail.append(meta, heading, link);
+    card.append(media, detail);
+    viewport.append(card);
+    return card;
+  });
+  panel.append(header, progress, viewport, makeElement("p", "reference-hint", "ROLE PARA EXPLORAR · JOYSTICK NAVEGA"));
+  body.prepend(panel);
+  let active = 0;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const show = (index) => {
+    active = index;
+    counter.textContent = `${String(index + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`;
+    bar.style.width = `${(index + 1) * 100 / items.length}%`;
+  };
+  show(0);
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    referenceObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("reference-visible");
+          referenceObserver?.unobserve(entry.target);
+        }
+      });
+    }, { root: viewport, threshold: 0.12 });
+    cards.forEach((card) => {
+      card.classList.add("reference-animate");
+      referenceObserver.observe(card);
+    });
+  }
+  viewport.addEventListener("scroll", () => {
+    const top = viewport.getBoundingClientRect().top;
+    const nearest = cards.reduce((best, card, i) =>
+      Math.abs(card.getBoundingClientRect().top - top) <
+      Math.abs(cards[best].getBoundingClientRect().top - top) ? i : best, 0);
+    show(nearest);
+  }, { passive: true });
+  updateGallery = (delta) => {
+    const next = Math.min(cards.length - 1, Math.max(0, active + delta));
+    const offset = cards[next].getBoundingClientRect().top - viewport.getBoundingClientRect().top + viewport.scrollTop;
+    viewport.scrollTo({ top: offset, behavior: reduceMotion ? "instant" : "smooth" });
+    show(next);
+  };
+  primaryAction = () => updateGallery(1);
+  const controls = makeElement("div", "reference-controls");
+  controls.append(makeButton("← ANTERIOR", () => updateGallery(-1)),
+    makeButton("PRÓXIMA →", () => updateGallery(1), "screen-action primary"));
+  panel.append(controls);
+}
+
 function renderStory() {
   const panel = makeElement("div", "story-scene");
   const image = makeImage(scenes[scene].image);
@@ -253,6 +340,8 @@ function renderSettings() {
 }
 
 function render(page) {
+  referenceObserver?.disconnect();
+  referenceObserver = undefined;
   body.querySelectorAll("video").forEach((video) => video.pause());
   current = page;
   primaryAction = undefined;
@@ -320,6 +409,7 @@ function render(page) {
     video.play().catch(() => {});
   }
   if (definition.gallery) renderGallery(definition.gallery);
+  if (definition.references) renderReferences(definition.references);
   if (definition.links) body.append(linkList(definition.links));
   if (page === "options") renderSettings();
   if (page === "story") renderStory();

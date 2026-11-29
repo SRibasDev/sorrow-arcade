@@ -758,3 +758,52 @@ button:disabled {
   border: 3px solid #171a14;
 }
 .gameplay-video { aspect-ratio: 16 / 9; }
+
+/* Reference archive: CRT-compatible cards, native vertical scrolling. */
+.reference-gallery {
+  width: min(100%, 720px);
+  min-width: 0;
+  margin-bottom: 22px;
+  text-align: left;
+}
+.reference-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 9px; }
+.reference-label { color: #d1af88; font-size: .75rem; letter-spacing: .09em; text-transform: uppercase; }
+.reference-count { color: #e3dcbb; font-size: .8rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.reference-progress { height: 4px; background: #101410; margin-bottom: 14px; }
+.reference-progress span { display: block; height: 100%; background: #ca7872; transition: width .22s ease; }
+.reference-viewport {
+  max-height: clamp(280px, 56vh, 530px);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-color: #a57563 #151b15;
+  scroll-snap-type: y proximity;
+  padding: 2px 8px 10px 2px;
+}
+.reference-viewport:focus-visible { outline: 2px dashed #e8d8a9; outline-offset: 4px; }
+.reference-card {
+  margin: 0 0 16px;
+  border: 3px solid #151b15;
+  background: #20291f;
+  box-shadow: 4px 4px #10150f;
+  scroll-snap-align: start;
+}
+.reference-card:last-child { margin-bottom: 0; }
+.reference-media { position: relative; aspect-ratio: 16 / 9; background: #101410; display: grid; place-items: center; overflow: hidden; border-bottom: 3px solid #151b15; }
+.reference-cover { display: block; width: 100%; height: 100%; object-fit: contain; }
+.reference-unavailable { color: var(--cream); font-size: .8rem; padding: 16px; }
+.reference-detail { padding: clamp(12px, 2vw, 20px); display: grid; justify-items: start; gap: 10px; }
+.reference-title { margin: 0; font: 700 clamp(1.3rem, 3vw, 2rem)/1.2 Fraunces, serif; color: #e0cfad; }
+.reference-card.reference-animate { opacity: 0; transform: translateY(20px); transition: opacity .48s ease, transform .48s ease; }
+.reference-card.reference-visible, .reference-card:focus-within { opacity: 1; transform: none; }
+.reference-hint { text-align: center; color: #d1af88; font-size: .75rem; margin: 10px 0; }
+.reference-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+.reference-controls .screen-action, .reference-detail .screen-action { min-height: 44px; }
+@media (max-width: 650px) {
+  .reference-viewport { max-height: clamp(260px, 52vh, 420px); padding-right: 5px; }
+  .reference-header { gap: 5px; }
+  .reference-label { letter-spacing: .04em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reference-card.reference-animate { opacity: 1; transform: none; transition: none; }
+  .reference-progress span { transition: none; }
+}

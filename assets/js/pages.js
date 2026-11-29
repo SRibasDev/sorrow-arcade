@@ -27,13 +27,46 @@ export const pages = {
   references: {
     title: "Referências",
     parent: "topics",
+    references: [
+      {
+        "title": "Resident Evil",
+        "image": "1000469193.jpg",
+        "tag": "Survival horror",
+        "url": "https://www.residentevil.com/"
+      },
+      {
+        "title": "Fear & Hunger",
+        "image": "1000469191.jpg",
+        "tag": "Combate e dificuldade",
+        "url": "https://mirohaver.itch.io/fear-hunger"
+      },
+      {
+        "title": "Look Outside",
+        "image": "1000469203.jpg",
+        "tag": "Identidade visual e criaturas",
+        "url": "https://store.steampowered.com/app/3373660/Look_Outside/"
+      },
+      {
+        "title": "The Binding of Isaac",
+        "image": "1000469200.jpg",
+        "tag": "Referência visual",
+        "url": "https://store.steampowered.com/app/250900/The_Binding_of_Isaac_Rebirth/"
+      },
+      {
+        "title": "Arcane",
+        "image": "1000469198.jpg",
+        "tag": "Narrativa e personagens",
+        "url": "https://www.netflix.com/title/81435684"
+      },
+      {
+        "title": "Sweet Home (1989)",
+        "image": "1000469195.jpg",
+        "tag": "Exploração e documentos",
+        "url": "https://en.wikipedia.org/wiki/Sweet_Home_(video_game)"
+      }
+    ],
     copy: "O Câmera se inspira na Singularidade e combina vigilância, tecnologia e horror.",
     links: [
-      reference("Fear & Hunger", "https://mirohaver.itch.io/fear-hunger"),
-      reference("Arcane", "https://www.netflix.com/title/81435684"),
-      reference("Resident Evil", "https://www.residentevil.com/"),
-      reference("Sweet Home (1989)", "https://en.wikipedia.org/wiki/Sweet_Home_(video_game)"),
-      reference("Look Outside", "https://store.steampowered.com/app/3373660/Look_Outside/"),
       reference("A Singularidade", "https://deadbydaylight.com/game/characters/the-singularity/"),
       reference("KMFDM", "https://www.kmfdm.net/"),
     ],

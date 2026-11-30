@@ -171,7 +171,7 @@ export const pages = {
   camera: {
     title: "Câmera",
     parent: "art",
-    gallery: ["camera-one", "camera-two", "camera-three", "camera-four"],
+    gallery: ["camera-one", "camera-two", "camera-three", "camera-animacao.gif"],
   },
   rat: {
     title: "Rato",

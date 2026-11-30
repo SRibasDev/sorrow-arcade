@@ -13,6 +13,7 @@ export const images = {
   "camera-one": "Desenho de uma criatura feito em um caderno",
   "camera-two": "Pixel art menor do personagem Câmera",
   "camera-three": "Pixel art maior do personagem Câmera",
+  "camera-animacao.gif": "Câmera — animação em pixel art",
   "camera-four":
     "Pixel art de uma criatura vermelha com armadura e membros alongados",
   "rat-one": "Desenho a lápis de um rato monstruoso de frente",

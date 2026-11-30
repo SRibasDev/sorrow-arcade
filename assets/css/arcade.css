@@ -818,6 +818,8 @@ button:disabled {
 .menu-logo { display: block; width: min(100%, 560px); height: auto; max-height: clamp(120px, 27vh, 245px); object-fit: contain; filter: drop-shadow(3px 4px 2px #101410); }
 .studio-logo { display: block; width: min(100%, 420px); height: auto; max-height: min(45vh, 320px); object-fit: contain; margin: 24px auto; }
 #menu-title [hidden] { display: none !important; }
+#menu-logo { filter: url(#sorrow-transparent-background); }
+.gallery-image[src$="camera-animacao.gif"] { image-rendering: pixelated; }
 
 /* Keep the pixel-art sprites crisp when scaled. */
 .gallery-image[src$="chimera-one.webp"],

@@ -102,7 +102,7 @@ export const pages = {
     referencePack: 3,
     references: [
       {
-        "title": "Música concreta",
+        "title": "L'Aviatore Dro",
         "image": "IMG-20261128-WA0182.jpg",
         "tag": "Experimentação sonora",
         "portrait": true

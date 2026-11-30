@@ -36,6 +36,7 @@ body {
   margin: 0;
   color: var(--cream);
   font-family: "Space Mono", monospace;
+  font-size: 120%;
 }
 button,
 input {
@@ -188,7 +189,7 @@ input:focus-visible {
 .menu-list {
   display: grid;
   gap: clamp(16px, 2.2vw, 24px);
-  width: min(100%, 640px);
+  width: min(100%, 768px);
   margin: clamp(10px, 2vw, 24px) 0 clamp(8px, 1.5vw, 18px);
 }
 .menu-option {
@@ -236,7 +237,7 @@ input:focus-visible {
   top: 5px;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.2em;
   color: #c6b38c;
   white-space: nowrap;
@@ -457,12 +458,12 @@ button:disabled {
 }
 .marquee h1 {
   color: #e0cfad;
-  font-size: clamp(1.5rem, 5vw, 2rem);
+  font-size: clamp(1.8rem, 6vw, 2.4rem);
 }
 .mark,
 .topline,
 .caption {
-  font-size: 0.625rem;
+  font-size: 0.75rem;
 }
 .mark {
   color: #d4b6a0;
@@ -475,15 +476,15 @@ button:disabled {
 }
 .eyebrow {
   color: #d1af88;
-  font-size: 0.6875rem;
+  font-size: 0.825rem;
 }
 .screen-title {
   color: #d5d0a5;
-  font-size: clamp(1.9rem, 5vw, 3.25rem);
+  font-size: clamp(2.28rem, 6vw, 3.9rem);
   overflow-wrap: anywhere;
 }
 #menu-title {
-  font-size: clamp(2.35rem, 7vw, 3.75rem);
+  font-size: clamp(2.82rem, 8.4vw, 4.5rem);
 }
 .page-body {
   display: grid;
@@ -495,7 +496,7 @@ button:disabled {
   display: none;
 }
 .menu-list {
-  max-width: 640px;
+  max-width: 768px;
 }
 .menu-option,
 .screen-action {
@@ -513,10 +514,10 @@ button:disabled {
   background: #353c2c;
   color: #e3dcbb;
   font-weight: 700;
-  font-size: clamp(0.85rem, 2.8vw, 1rem);
+  font-size: clamp(1.02rem, 3.36vw, 1.2rem);
 }
 #main-menu .menu-option {
-  font-size: clamp(0.95rem, 3.5vw, 1.125rem);
+  font-size: clamp(1.14rem, 4.2vw, 1.35rem);
 }
 .screen-action {
   display: inline-flex;
@@ -524,7 +525,7 @@ button:disabled {
   justify-content: center;
   background: #3b342a;
   color: #e2d8b5;
-  font-size: 0.75rem;
+  font-size: 0.9rem;
   text-decoration: none;
   text-align: center;
 }
@@ -553,7 +554,7 @@ button:disabled {
   width: min(100%, 64ch);
   margin: 0 0 16px;
   color: #ded8b4;
-  font-size: clamp(0.9rem, 1.6vw, 1.05rem);
+  font-size: clamp(1.08rem, 1.92vw, 1.26rem);
   line-height: 1.75;
   text-align: start;
 }
@@ -573,27 +574,27 @@ button:disabled {
   text-align: center;
 }
 .gallery {
-  width: min(100%, 680px);
+  width: min(100%, 816px);
   margin: 0 0 10px;
 }
 .gallery-image {
   display: block;
   width: 100%;
-  height: clamp(180px, 44vw, 460px);
+  height: clamp(216px, 52.8vw, 552px);
   object-fit: contain;
   background: #151c16;
   border: 3px solid #171a14;
 }
 .gallery figcaption {
   margin: 10px 0;
-  font-size: 0.75rem;
+  font-size: 0.9rem;
   color: #ded8b4;
 }
 .art-gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(144px, 100%), 1fr));
   gap: 8px;
-  width: min(100%, 760px);
+  width: min(100%, 912px);
   margin: 0 0 12px;
 }
 .art-gallery img {
@@ -607,11 +608,11 @@ button:disabled {
   display: flex;
   align-items: center;
   gap: clamp(12px, 3vw, 34px);
-  max-width: 900px;
+  max-width: 1080px;
 }
 .story-scene img {
-  width: min(40%, 330px);
-  max-height: 280px;
+  width: min(48%, 396px);
+  max-height: 336px;
   object-fit: contain;
 }
 .story-scene .story-copy {
@@ -630,9 +631,9 @@ button:disabled {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
-  width: min(100%, 380px);
+  width: min(100%, 456px);
   margin-bottom: 12px;
-  font-size: 0.8125rem;
+  font-size: 0.975rem;
 }
 .setting-row input {
   width: 52%;
@@ -648,14 +649,14 @@ button:disabled {
   min-width: 44px;
   min-height: 44px;
   padding: 4px;
-  font-size: 1rem;
+  font-size: 1.2rem;
 }
 #volume-level {
   min-width: 4ch;
   font-weight: 700;
 }
 .footline {
-  font-size: 0.75rem;
+  font-size: 0.9rem;
 }
 
 @media (max-width: 650px) {
@@ -711,7 +712,7 @@ button:disabled {
   .physical-control {
     gap: 3px;
     min-height: 44px;
-    font-size: 0.75rem;
+    font-size: 0.9rem;
   }
   .button-cap {
     width: 30px;
@@ -725,8 +726,8 @@ button:disabled {
     flex-direction: column;
   }
   .story-scene img {
-    width: min(100%, 250px);
-    max-height: 170px;
+    width: min(100%, 300px);
+    max-height: 204px;
   }
 }
 
@@ -751,8 +752,8 @@ button:disabled {
 .gameplay-video,
 .single-picture {
   display: block;
-  width: min(100%, 800px);
-  max-height: min(54vh, 480px);
+  width: min(100%, 960px);
+  max-height: min(64.8vh, 576px);
   object-fit: contain;
   background: #101410;
   border: 3px solid #171a14;
@@ -761,18 +762,18 @@ button:disabled {
 
 /* Reference archive: CRT-compatible cards, native vertical scrolling. */
 .reference-gallery {
-  width: min(100%, 720px);
+  width: min(100%, 864px);
   min-width: 0;
   margin-bottom: 22px;
   text-align: left;
 }
 .reference-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 9px; }
-.reference-label { color: #d1af88; font-size: .75rem; letter-spacing: .09em; text-transform: uppercase; }
-.reference-count { color: #e3dcbb; font-size: .8rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.reference-label { color: #d1af88; font-size: 0.9rem; letter-spacing: .09em; text-transform: uppercase; }
+.reference-count { color: #e3dcbb; font-size: 0.96rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .reference-progress { height: 4px; background: #101410; margin-bottom: 14px; }
 .reference-progress span { display: block; height: 100%; background: #ca7872; transition: width .22s ease; }
 .reference-viewport {
-  max-height: clamp(280px, 56vh, 530px);
+  max-height: clamp(336px, 67.2vh, 636px);
   overflow-y: auto;
   overscroll-behavior-y: contain;
   scrollbar-color: #a57563 #151b15;
@@ -790,16 +791,16 @@ button:disabled {
 .reference-card:last-child { margin-bottom: 0; }
 .reference-media { position: relative; aspect-ratio: 16 / 9; background: #101410; display: grid; place-items: center; overflow: hidden; border-bottom: 3px solid #151b15; }
 .reference-cover { display: block; width: 100%; height: 100%; object-fit: contain; }
-.reference-unavailable { color: var(--cream); font-size: .8rem; padding: 16px; }
+.reference-unavailable { color: var(--cream); font-size: 0.96rem; padding: 16px; }
 .reference-detail { padding: clamp(12px, 2vw, 20px); display: grid; justify-items: start; gap: 10px; }
-.reference-title { margin: 0; font: 700 clamp(1.3rem, 3vw, 2rem)/1.2 Fraunces, serif; color: #e0cfad; }
+.reference-title { margin: 0; font: 700 clamp(1.56rem, 3.6vw, 2.4rem)/1.2 Fraunces, serif; color: #e0cfad; }
 .reference-card.reference-animate { opacity: 0; transform: translateY(20px); transition: opacity .48s ease, transform .48s ease; }
 .reference-card.reference-visible, .reference-card:focus-within { opacity: 1; transform: none; }
-.reference-hint { text-align: center; color: #d1af88; font-size: .75rem; margin: 10px 0; }
+.reference-hint { text-align: center; color: #d1af88; font-size: 0.9rem; margin: 10px 0; }
 .reference-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
 .reference-controls .screen-action, .reference-detail .screen-action { min-height: 44px; }
 @media (max-width: 650px) {
-  .reference-viewport { max-height: clamp(260px, 52vh, 420px); padding-right: 5px; }
+  .reference-viewport { max-height: clamp(312px, 62.4vh, 504px); padding-right: 5px; }
   .reference-header { gap: 5px; }
   .reference-label { letter-spacing: .04em; }
 }
@@ -810,14 +811,14 @@ button:disabled {
 
 /* Keep portrait and square illustrations fully visible in the archive. */
 .reference-viewport { position: relative; }
-.reference-media.reference-portrait { aspect-ratio: auto; height: clamp(230px, 43vh, 420px); }
+.reference-media.reference-portrait { aspect-ratio: auto; height: clamp(276px, 51.6vh, 504px); }
 .reference-media.reference-portrait .reference-cover { min-height: 0; object-fit: contain; }
 
 /* Original artwork in the arcade title area; preserve the menu on small screens. */
 #menu-title { width: 100%; display: grid; place-items: center; }
-.menu-logo { display: block; width: min(100%, 560px); height: auto; max-height: clamp(120px, 27vh, 245px); object-fit: contain; filter: drop-shadow(3px 4px 2px #101410); }
-#page-title:has(> .studio-logo) { width: min(100%, 680px); }
-.studio-logo { display: block; width: 100%; height: auto; max-height: min(48vh, 430px); object-fit: contain; margin: 12px auto; }
+.menu-logo { display: block; width: min(100%, 672px); height: auto; max-height: clamp(144px, 32.4vh, 294px); object-fit: contain; filter: drop-shadow(3px 4px 2px #101410); }
+#page-title:has(> .studio-logo) { width: min(100%, 816px); }
+.studio-logo { display: block; width: 100%; height: auto; max-height: min(57.6vh, 516px); object-fit: contain; margin: 12px auto; }
 #menu-title [hidden] { display: none !important; }
 #menu-logo { filter: url(#sorrow-transparent-background); }
 .gallery-image[src$="camera-animacao.gif"] { image-rendering: pixelated; }
@@ -827,7 +828,19 @@ button:disabled {
 .gallery-image[src$="chimera-two.webp"] { image-rendering: pixelated; object-fit: contain; }
 
 /* Oliver: ordered concept art and original looping animation clips. */
-.mixed-art-gallery { grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); align-items: start; }
+.mixed-art-gallery { grid-template-columns: repeat(auto-fit, minmax(min(216px, 100%), 1fr)); align-items: start; }
 .art-media { margin: 0; min-width: 0; }
 .art-media[hidden] { display: none !important; }
 .mixed-art-gallery img, .mixed-art-gallery video { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: #151c16; border: 3px solid #171a14; }
+
+/* Larger presentation typography and media; allow natural wrapping at narrow widths. */
+.screen-title, .reference-title, .reference-label, .topline, .caption { max-width: 100%; overflow-wrap: anywhere; }
+.screen-action, .setting-row, .story-copy, .story-scene img { min-width: 0; max-width: 100%; }
+.story-scene .story-copy { flex: 1; min-width: 0; }
+.reference-header { flex-wrap: wrap; }
+@media (max-width: 650px) {
+  .story-scene { width: 100%; }
+  .story-scene .story-copy { flex: auto; }
+  .topline { flex-wrap: wrap; gap: 6px; }
+  .reference-controls, .story-actions { width: 100%; }
+}

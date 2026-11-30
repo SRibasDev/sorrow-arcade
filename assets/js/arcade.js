@@ -174,20 +174,46 @@ function linkList(links) {
 
 function renderGallery(pictures) {
   const figure = makeElement("figure", "gallery");
-  const image = makeImage(pictures[0], "gallery-image");
   const caption = makeElement("figcaption");
   caption.setAttribute("aria-live", "polite");
-  figure.append(image, caption);
+  figure.append(caption);
   body.append(figure);
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let media;
 
   updateGallery = (delta) => {
     galleryIndex = wrap(galleryIndex + delta, pictures.length);
-    const name = pictures[galleryIndex];
-    setImage(image, name);
+    const item = pictures[galleryIndex];
+    if (media) {
+      if (media.tagName === "VIDEO") media.pause();
+      media.remove();
+    }
+    let label;
+    if (typeof item !== "string" && item.video) {
+      const number = pictures.slice(0, galleryIndex + 1).filter(
+        (entry) => typeof entry !== "string" && entry.video
+      ).length;
+      label = `Animação de Oliver ${number}`;
+      media = makeElement("video", "gallery-image art-loop");
+      media.loop = true;
+      media.muted = true;
+      media.defaultMuted = true;
+      media.playsInline = true;
+      media.autoplay = !reducedMotion;
+      media.controls = true;
+      media.preload = "metadata";
+      media.setAttribute("aria-label", label);
+      media.src = new URL(`../videos/${item.video}`, import.meta.url).href;
+    } else {
+      const name = typeof item === "string" ? item : item.image;
+      label = images[name];
+      media = makeImage(name, "gallery-image");
+    }
+    figure.insertBefore(media, caption);
     caption.textContent =
       pictures.length > 1
-        ? `${galleryIndex + 1} de ${pictures.length} · ${images[name]}`
-        : images[name];
+        ? `${galleryIndex + 1} de ${pictures.length} · ${label}`
+        : label;
     if (delta) beep(220);
   };
   updateGallery(0);
@@ -298,34 +324,6 @@ function renderReferences(items, nextPage, pack = 1) {
   };
   primaryAction = () => updateGallery(1);
   window.requestAnimationFrame(() => { if (panel.isConnected) show(0); });
-}
-
-function renderMediaCollection(items) {
-  const collection = makeElement("div", "art-gallery mixed-art-gallery");
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  items.forEach((item, index) => {
-    const figure = makeElement("figure", "art-media");
-    let media;
-    if (item.video) {
-      media = makeElement("video", "art-loop");
-      media.loop = true;
-      media.muted = true;
-      media.defaultMuted = true;
-      media.playsInline = true;
-      media.autoplay = !reducedMotion;
-      media.controls = true;
-      media.preload = "metadata";
-      media.setAttribute("aria-label", `Animação de Oliver ${index - 3}`);
-      media.addEventListener("error", () => figure.hidden = true, { once: true });
-      media.src = new URL(`../videos/${item.video}`, import.meta.url).href;
-    } else {
-      media = makeImage(item.image);
-      media.addEventListener("error", () => figure.hidden = true, { once: true });
-    }
-    figure.append(media);
-    collection.append(figure);
-  });
-  body.append(collection);
 }
 
 function renderStory() {
@@ -440,7 +438,7 @@ function render(page) {
       collection.append(makeImage(image));
     body.append(collection);
   }
-  if (definition.mediaCollection) renderMediaCollection(definition.mediaCollection);
+  if (definition.mediaCollection) renderGallery(definition.mediaCollection);
   if (definition.picture)
     body.append(makeImage(definition.picture, "single-picture"));
   if (definition.video) {

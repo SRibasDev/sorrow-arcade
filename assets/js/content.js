@@ -1,4 +1,5 @@
 export const images = {
+  "flesh-tech-logo": "Flesh Tech",
   "oliver-concept-digital-crop.svg": "Desenho digital de Oliver",
   "oliver-concept-sketch-crop.svg": "Esboço de Oliver no caderno",
   "chimera-one": "Quimera — primeira versão em pixel art",

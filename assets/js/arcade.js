@@ -142,7 +142,7 @@ function activate(page) {
     beep(160);
     return;
   }
-  if (page === "trailer" && current === "menu") {
+  if (page === "studio-intro" && current === "menu") {
     saveProgress(0);
     for (const key of selections.keys()) {
       if (key !== "menu") selections.delete(key);
@@ -412,6 +412,7 @@ function render(page) {
 
   const definition = pages[page];
   title.textContent = definition.title;
+  if (definition.logo) title.replaceChildren(makeImage(definition.logo, "studio-logo"));
   eyebrow.textContent = definition.eyebrow ?? "";
   eyebrow.hidden = !definition.eyebrow;
   if (definition.copy)

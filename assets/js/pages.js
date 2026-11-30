@@ -3,10 +3,16 @@ import { texts } from "./content.js";
 const choice = (label, page) => ({ label, page });
 
 export const pages = {
+  "studio-intro": {
+    title: "Flesh Tech",
+    parent: "menu",
+    logo: "flesh-tech-logo",
+    actions: [choice("CONTINUAR →", "trailer")],
+  },
   trailer: {
     title: "Trailer",
     eyebrow: "INTERVALO // MATERIAL RESERVADO",
-    parent: "menu",
+    parent: "studio-intro",
     trailer: "Espaço reservado para o trailer.",
     actions: [choice("PULAR TRAILER", "topics")],
   },

@@ -815,7 +815,8 @@ button:disabled {
 
 /* Original artwork in the arcade title area; preserve the menu on small screens. */
 #menu-title { width: 100%; display: grid; place-items: center; }
-.menu-logo { display: block; width: min(100%, 410px); height: auto; max-height: clamp(120px, 27vh, 245px); object-fit: contain; filter: drop-shadow(3px 4px 2px #101410); }
+.menu-logo { display: block; width: min(100%, 560px); height: auto; max-height: clamp(120px, 27vh, 245px); object-fit: contain; filter: drop-shadow(3px 4px 2px #101410); }
+.studio-logo { display: block; width: min(100%, 420px); height: auto; max-height: min(45vh, 320px); object-fit: contain; margin: 24px auto; }
 #menu-title [hidden] { display: none !important; }
 
 /* Keep the pixel-art sprites crisp when scaled. */

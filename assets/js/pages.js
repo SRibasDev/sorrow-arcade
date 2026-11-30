@@ -201,6 +201,15 @@ export const pages = {
     title: "Considerações finais",
     parent: "topics",
     copy: "Sorrow entrega uma demo funcional de uma fase, com história, exploração, combate por turnos e gerenciamento de vida e sanidade. A equipe aprendeu a Godot do zero e planejou o jogo como produto, com marketing e análise legal. Faltam testes com jogadores, mais fases, licenças regularizadas e registro da marca.",
+    actions: [choice("FINALIZAR JORNADA", "thanks")],
+  },
+  thanks: {
+    title: "Obrigado!",
+    eyebrow: "FIM DA JORNADA",
+    parent: "conclusion",
+    copy: "Agradecemos a sua atenção e por nos acompanhar nesta jornada. Esperamos que tenha gostado de conhecer o nosso projeto!",
+    actions: [choice("VOLTAR AO MENU INICIAL", "menu")],
+    backLabel: "← CONSIDERAÇÕES FINAIS",
   },
   story: { title: "História", parent: "menu" },
   options: {

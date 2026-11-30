@@ -15,4 +15,4 @@ Com Node.js 20 ou posterior, execute `npm run dev` e abra `http://localhost:4173
 
 As setas do teclado movem a seleção, Enter confirma e Esc volta. O site também pode ser operado por toque ou pelos joysticks e botões na página. O progresso das cenas é guardado neste navegador.
 
-O trailer ainda é uma área reservada. As referências de outras obras apontam para suas fontes. As fotos das cenas vêm do Pexels.
+O trailer está disponível após a abertura da Flesh Tech. As referências de outras obras apontam para suas fontes. As fotos das cenas vêm do Pexels.

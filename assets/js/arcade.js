@@ -417,11 +417,6 @@ function render(page) {
   eyebrow.hidden = !definition.eyebrow;
   if (definition.copy)
     body.append(makeElement("p", "story-copy", definition.copy));
-  if (definition.trailer) {
-    const placeholder = makeElement("div", "trailer-frame");
-    placeholder.append(makeElement("p", "story-copy", definition.trailer));
-    body.append(placeholder);
-  }
   if (definition.choices) {
     const choices = makeElement("nav", "menu-list");
     choices.setAttribute("aria-label", definition.title);
@@ -455,11 +450,13 @@ function render(page) {
     });
     video.src = new URL(`../videos/${definition.video}`, import.meta.url).href;
     body.append(video);
-    primaryAction = () => {
-      if (video.paused) video.play().catch(() => {});
-      else video.pause();
-    };
-    video.play().catch(() => {});
+    if (definition.autoplay !== false) {
+      primaryAction = () => {
+        if (video.paused) video.play().catch(() => {});
+        else video.pause();
+      };
+      video.play().catch(() => {});
+    }
   }
   if (definition.gallery) renderGallery(definition.gallery);
   if (definition.references) renderReferences(definition.references, definition.nextReferences, definition.referencePack);

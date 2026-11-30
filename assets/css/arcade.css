@@ -558,21 +558,6 @@ button:disabled {
   line-height: 1.75;
   text-align: start;
 }
-.trailer-frame {
-  display: grid;
-  place-items: center;
-  min-height: clamp(145px, 30vw, 295px);
-  padding: 24px 16px;
-  margin-bottom: 6px;
-  width: 100%;
-  background: #1c261d;
-  border: 3px solid #151b15;
-}
-.trailer-frame .story-copy {
-  width: auto;
-  margin: 0;
-  text-align: center;
-}
 .gallery {
   width: min(100%, 816px);
   margin: 0 0 10px;

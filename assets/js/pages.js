@@ -11,9 +11,9 @@ export const pages = {
   },
   trailer: {
     title: "Trailer",
-    eyebrow: "INTERVALO // MATERIAL RESERVADO",
     parent: "studio-intro",
-    trailer: "Espaço reservado para o trailer.",
+    video: "trailer.mp4",
+    autoplay: false,
     actions: [choice("PULAR TRAILER", "topics")],
   },
   topics: {
